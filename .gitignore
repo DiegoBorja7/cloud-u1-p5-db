@@ -1,1 +1,28 @@
+# Directorios locales de Terraform
 .terraform/
+
+# Estado local de Terraform
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Archivos de variables locales
+*.tfvars
+*.tfvars.json
+
+# Registros de fallos de Terraform
+crash.log
+crash.*.log
+
+# Overrides locales
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Configuracion local de Terraform CLI
+.terraformrc
+terraform.rc
+
+# Script local con informacion de la instancia
+info_instancia.ps1
