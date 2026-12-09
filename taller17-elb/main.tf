@@ -67,6 +67,64 @@ resource "aws_vpc_security_group_egress_rule" "regla-salida-elb-http" {
   referenced_security_group_id = aws_security_group.mi-sg-elb-instancias-db.id
 } 
 
+#Crear el ALB
+resource "aws_lb" "mi-alb" {
+  name               = "mi-alb-terraform"
+  internal           = false //false = balanceador publico, true = balanceador privado
+  load_balancer_type = "application"
+  ip_address_type    = "ipv4"
+  security_groups    = [aws_security_group.mi-sg-elb-db.id]
+  subnets            = ["subnet-0898b1ee34ac81200", "subnet-0b2b65eca4fa11174", "subnet-0e1e83484610a2481", "subnet-08e31cc812c6f1e01", "subnet-0ccdf2f46069909a1", "subnet-00cc9a233db840a8b"] //subnets publicas de la VPC
+    tags = {
+    Name = "mi-alb-terraform"
+  }
+}
+
+
+#Crear el target group
+resource "aws_lb_target_group" "mi-target-group" {
+  name     = "mi-target-group-terraform"
+  port     = 80
+  protocol = "HTTP"
+  protocol_version = "HTTP1"
+  target_type = "instance"
+  vpc_id   = "vpc-0e98e541547cc6d96" //VPC donde se encuentra las instancias EC2
+  load_balancing_algorithm_type = "round_robin" //algoritmo de balanceo de carga
+  health_check {
+    enabled = true //habilitar el health check
+    protocol = "HTTP" //protocolo del health check
+    port = 80 
+    path = "/" //ruta del health check
+    interval = 30 //intervalo de tiempo entre cada health check
+    timeout = 5 //tiempo de espera para el health check
+    healthy_threshold = 2 //numero de veces que debe pasar el health check para considerarse saludable
+    unhealthy_threshold = 2   //numero de veces que debe fallar el health check para consider
+    matcher = "200"
+  }
+  tags = {
+    Name = "mi-target-group-terraform"
+  }
+}
+
+#Asociar las instancias EC2 al target group
+resource "aws_lb_target_group_attachment" "mi-target-group-attachment" {
+  count            = 3
+  target_group_arn = aws_lb_target_group.mi-target-group.arn //ARN del target group (Nombre de Recurso de Amazon) 
+  target_id        = aws_instance.mi-instancia-elb[count.index].id //ID de la instancia EC2
+  port             = 80 //Puerto de la instancia EC2
+}
+
+#Crear el listener del ALB
+resource "aws_lb_listener" "mi-listener" {
+  load_balancer_arn = aws_lb.mi-alb.arn //ARN del ALB
+  port              = 80 //Puerto del ALB
+  protocol          = "HTTP" //Protocolo del ALB
+  default_action {
+    type             = "forward" //Tipo de acción del listener
+    target_group_arn = aws_lb_target_group.mi-target-group.arn //ARN del target group
+  }
+}
+
 #Creación de 3 instancias EC2
 resource "aws_instance" "mi-instancia-elb" {
   count         = 3
@@ -77,4 +135,6 @@ resource "aws_instance" "mi-instancia-elb" {
   tags = {
     Name = "taller17-instancia-${count.index + 1}"
   }
+  # Lee y envía el script userdata.sh como user data al crear cada instancia.
+  user_data = file("${path.module}/userdata.sh")
 }
