@@ -1,4 +1,4 @@
-#Taller 17 - Load Balancer
+#Taller 18 - Load Balancer
 
 # Configuración del proveedor de AWS
 provider "aws" {
