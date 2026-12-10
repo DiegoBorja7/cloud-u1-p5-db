@@ -1,0 +1,16 @@
+alb_dns_url = "http://mi-alb-terraform-1706078546.us-east-1.elb.amazonaws.com"
+cantidad_instancias = 2
+efs_dns_name = "fs-08359ccb789443912.efs.us-east-1.amazonaws.com"
+efs_id = "fs-08359ccb789443912"
+ids_intancias = [
+  "i-06d081e40d7d0b43d",
+  "i-0c9d13e875410c2d7",
+]
+ip_publica_instancias = [
+  "100.31.5.110",
+  "18.205.238.44",
+]
+zonas_disponiblidad = [
+  "us-east-1d",
+  "us-east-1d",
+]

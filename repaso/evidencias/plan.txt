@@ -1,0 +1,296 @@
+[0m[1maws_security_group.mi-sg-efs-db: Refreshing state... [id=sg-0f96d7c5867f244a0][0m
+[0m[1maws_efs_file_system.efs: Refreshing state... [id=fs-08359ccb789443912][0m
+[0m[1maws_security_group.mi-sg-elb-db: Refreshing state... [id=sg-06d9a802b123b5526][0m
+[0m[1maws_security_group.mi-sg-instancias-db: Refreshing state... [id=sg-08be04ac927b94adf][0m
+[0m[1maws_lb_target_group.mi-target-group: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:611562420251:targetgroup/mi-target-group-terraform/3396f4fc4210b9fc][0m
+[0m[1maws_vpc_security_group_egress_rule.regla-salida-instancias-internet: Refreshing state... [id=sgr-029f455c9dbd03396][0m
+[0m[1maws_vpc_security_group_ingress_rule.regla-entrada-instancias-ssh: Refreshing state... [id=sgr-05caa22eedd3a7b3d][0m
+[0m[1maws_vpc_security_group_egress_rule.regla-salida-elb-http: Refreshing state... [id=sgr-0e8decc1cb98bdaff][0m
+[0m[1maws_vpc_security_group_ingress_rule.regla-entrada-elb-http: Refreshing state... [id=sgr-06b04d79113c8b025][0m
+[0m[1maws_vpc_security_group_ingress_rule.regla-entrada-instancias-http: Refreshing state... [id=sgr-06230cac5b02bf560][0m
+[0m[1maws_lb.mi-alb: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:611562420251:loadbalancer/app/mi-alb-terraform/bd725de7af96f248][0m
+[0m[1maws_vpc_security_group_ingress_rule.regla-entrada-instancias-nfs: Refreshing state... [id=sgr-0e033ce67005d84d6][0m
+[0m[1maws_vpc_security_group_ingress_rule.regla-entrada-efs-instancias: Refreshing state... [id=sgr-0e8bcb8ee58df8fb6][0m
+[0m[1maws_efs_mount_target.efs_mt: Refreshing state... [id=fsmt-0eb57763a265f60ad][0m
+[0m[1maws_instance.mi-instancia-repaso[1]: Refreshing state... [id=i-0c9d13e875410c2d7][0m
+[0m[1maws_instance.mi-instancia-repaso[0]: Refreshing state... [id=i-06d081e40d7d0b43d][0m
+[0m[1maws_lb_listener.mi-listener: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:611562420251:listener/app/mi-alb-terraform/bd725de7af96f248/ba1452f300c8ae36][0m
+[0m[1maws_lb_target_group_attachment.mi-target-group-attachment[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:611562420251:targetgroup/mi-target-group-terraform/3396f4fc4210b9fc,i-06d081e40d7d0b43d,80][0m
+[0m[1maws_lb_target_group_attachment.mi-target-group-attachment[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:611562420251:targetgroup/mi-target-group-terraform/3396f4fc4210b9fc,i-0c9d13e875410c2d7,80][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+[31m-[0m/[32m+[0m destroy and then create replacement[0m
+
+Terraform will perform the following actions:
+
+[1m  # aws_instance.mi-instancia-repaso[0][0m must be [1m[31mreplaced[0m
+[0m[31m-[0m/[32m+[0m[0m resource "aws_instance" "mi-instancia-repaso" {
+      [33m~[0m[0m arn                                  = "arn:aws:ec2:us-east-1:611562420251:instance/i-06d081e40d7d0b43d" -> (known after apply)
+      [33m~[0m[0m associate_public_ip_address          = true -> (known after apply)
+      [33m~[0m[0m availability_zone                    = "us-east-1d" -> (known after apply)
+      [33m~[0m[0m disable_api_stop                     = false -> (known after apply)
+      [33m~[0m[0m disable_api_termination              = false -> (known after apply)
+      [33m~[0m[0m ebs_optimized                        = false -> (known after apply)
+      [32m+[0m[0m enable_primary_ipv6                  = (known after apply)
+      [31m-[0m[0m hibernation                          = false [90m-> null[0m[0m
+      [32m+[0m[0m host_id                              = (known after apply)
+      [32m+[0m[0m host_resource_group_arn              = (known after apply)
+      [32m+[0m[0m iam_instance_profile                 = (known after apply)
+      [33m~[0m[0m id                                   = "i-06d081e40d7d0b43d" -> (known after apply)
+      [33m~[0m[0m instance_initiated_shutdown_behavior = "stop" -> (known after apply)
+      [32m+[0m[0m instance_lifecycle                   = (known after apply)
+      [33m~[0m[0m instance_state                       = "running" -> (known after apply)
+      [33m~[0m[0m ipv6_address_count                   = 0 -> (known after apply)
+      [33m~[0m[0m ipv6_addresses                       = [] -> (known after apply)
+      [33m~[0m[0m monitoring                           = false -> (known after apply)
+      [32m+[0m[0m outpost_arn                          = (known after apply)
+      [32m+[0m[0m password_data                        = (known after apply)
+      [32m+[0m[0m placement_group                      = (known after apply)
+      [32m+[0m[0m placement_group_id                   = (known after apply)
+      [33m~[0m[0m placement_partition_number           = 0 -> (known after apply)
+      [33m~[0m[0m primary_network_interface_id         = "eni-0af3006c49e05da17" -> (known after apply)
+      [33m~[0m[0m private_dns                          = "ip-172-31-20-173.ec2.internal" -> (known after apply)
+      [33m~[0m[0m private_ip                           = "172.31.20.173" -> (known after apply)
+      [33m~[0m[0m public_dns                           = "ec2-100-31-5-110.compute-1.amazonaws.com" -> (known after apply)
+      [33m~[0m[0m public_ip                            = "100.31.5.110" -> (known after apply)
+      [33m~[0m[0m secondary_private_ips                = [] -> (known after apply)
+      [33m~[0m[0m security_groups                      = [
+          [31m-[0m[0m "mi-security-group-terraform-instancias",
+        ] -> (known after apply)
+      [32m+[0m[0m spot_instance_request_id             = (known after apply)
+      [33m~[0m[0m subnet_id                            = "subnet-0b2b65eca4fa11174" [33m->[0m[0m "subnet-0898b1ee34ac81200" [31m# forces replacement[0m[0m
+        tags                                 = {
+            "Name" = "repaso-instancia-1"
+        }
+      [33m~[0m[0m tenancy                              = "default" -> (known after apply)
+      [32m+[0m[0m user_data_base64                     = (known after apply)
+        [90m# (11 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m capacity_reservation_specification (known after apply)
+      [31m-[0m[0m capacity_reservation_specification {
+          [31m-[0m[0m capacity_reservation_preference = "open" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m cpu_options (known after apply)
+      [31m-[0m[0m cpu_options {
+          [31m-[0m[0m core_count            = 1 [90m-> null[0m[0m
+          [31m-[0m[0m threads_per_core      = 1 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m credit_specification {
+          [31m-[0m[0m cpu_credits = "standard" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m ebs_block_device (known after apply)
+
+      [33m~[0m[0m enclave_options (known after apply)
+      [31m-[0m[0m enclave_options {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m ephemeral_block_device (known after apply)
+
+      [33m~[0m[0m instance_market_options (known after apply)
+
+      [33m~[0m[0m maintenance_options (known after apply)
+      [31m-[0m[0m maintenance_options {
+          [31m-[0m[0m auto_recovery = "default" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m metadata_options (known after apply)
+      [31m-[0m[0m metadata_options {
+          [31m-[0m[0m http_endpoint               = "enabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_protocol_ipv6          = "disabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_put_response_hop_limit = 2 [90m-> null[0m[0m
+          [31m-[0m[0m http_tokens                 = "required" [90m-> null[0m[0m
+          [31m-[0m[0m instance_metadata_tags      = "disabled" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m network_interface (known after apply)
+
+      [33m~[0m[0m primary_network_interface (known after apply)
+      [31m-[0m[0m primary_network_interface {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m network_interface_id  = "eni-0af3006c49e05da17" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m private_dns_name_options (known after apply)
+      [31m-[0m[0m private_dns_name_options {
+          [31m-[0m[0m enable_resource_name_dns_a_record    = false [90m-> null[0m[0m
+          [31m-[0m[0m enable_resource_name_dns_aaaa_record = false [90m-> null[0m[0m
+          [31m-[0m[0m hostname_type                        = "ip-name" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m root_block_device (known after apply)
+      [31m-[0m[0m root_block_device {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m device_name           = "/dev/xvda" [90m-> null[0m[0m
+          [31m-[0m[0m encrypted             = false [90m-> null[0m[0m
+          [31m-[0m[0m iops                  = 3000 [90m-> null[0m[0m
+          [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+          [31m-[0m[0m tags_all              = {} [90m-> null[0m[0m
+          [31m-[0m[0m throughput            = 125 [90m-> null[0m[0m
+          [31m-[0m[0m volume_id             = "vol-03893ae8916636d72" [90m-> null[0m[0m
+          [31m-[0m[0m volume_size           = 8 [90m-> null[0m[0m
+          [31m-[0m[0m volume_type           = "gp3" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [33m~[0m[0m secondary_network_interface (known after apply)
+    }
+
+[1m  # aws_instance.mi-instancia-repaso[1][0m must be [1m[31mreplaced[0m
+[0m[31m-[0m/[32m+[0m[0m resource "aws_instance" "mi-instancia-repaso" {
+      [33m~[0m[0m arn                                  = "arn:aws:ec2:us-east-1:611562420251:instance/i-0c9d13e875410c2d7" -> (known after apply)
+      [33m~[0m[0m associate_public_ip_address          = true -> (known after apply)
+      [33m~[0m[0m availability_zone                    = "us-east-1d" -> (known after apply)
+      [33m~[0m[0m disable_api_stop                     = false -> (known after apply)
+      [33m~[0m[0m disable_api_termination              = false -> (known after apply)
+      [33m~[0m[0m ebs_optimized                        = false -> (known after apply)
+      [32m+[0m[0m enable_primary_ipv6                  = (known after apply)
+      [31m-[0m[0m hibernation                          = false [90m-> null[0m[0m
+      [32m+[0m[0m host_id                              = (known after apply)
+      [32m+[0m[0m host_resource_group_arn              = (known after apply)
+      [32m+[0m[0m iam_instance_profile                 = (known after apply)
+      [33m~[0m[0m id                                   = "i-0c9d13e875410c2d7" -> (known after apply)
+      [33m~[0m[0m instance_initiated_shutdown_behavior = "stop" -> (known after apply)
+      [32m+[0m[0m instance_lifecycle                   = (known after apply)
+      [33m~[0m[0m instance_state                       = "running" -> (known after apply)
+      [33m~[0m[0m ipv6_address_count                   = 0 -> (known after apply)
+      [33m~[0m[0m ipv6_addresses                       = [] -> (known after apply)
+      [33m~[0m[0m monitoring                           = false -> (known after apply)
+      [32m+[0m[0m outpost_arn                          = (known after apply)
+      [32m+[0m[0m password_data                        = (known after apply)
+      [32m+[0m[0m placement_group                      = (known after apply)
+      [32m+[0m[0m placement_group_id                   = (known after apply)
+      [33m~[0m[0m placement_partition_number           = 0 -> (known after apply)
+      [33m~[0m[0m primary_network_interface_id         = "eni-0ddb503c6786762f0" -> (known after apply)
+      [33m~[0m[0m private_dns                          = "ip-172-31-18-37.ec2.internal" -> (known after apply)
+      [33m~[0m[0m private_ip                           = "172.31.18.37" -> (known after apply)
+      [33m~[0m[0m public_dns                           = "ec2-18-205-238-44.compute-1.amazonaws.com" -> (known after apply)
+      [33m~[0m[0m public_ip                            = "18.205.238.44" -> (known after apply)
+      [33m~[0m[0m secondary_private_ips                = [] -> (known after apply)
+      [33m~[0m[0m security_groups                      = [
+          [31m-[0m[0m "mi-security-group-terraform-instancias",
+        ] -> (known after apply)
+      [32m+[0m[0m spot_instance_request_id             = (known after apply)
+      [33m~[0m[0m subnet_id                            = "subnet-0b2b65eca4fa11174" [33m->[0m[0m "subnet-0898b1ee34ac81200" [31m# forces replacement[0m[0m
+        tags                                 = {
+            "Name" = "repaso-instancia-2"
+        }
+      [33m~[0m[0m tenancy                              = "default" -> (known after apply)
+      [32m+[0m[0m user_data_base64                     = (known after apply)
+        [90m# (11 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m capacity_reservation_specification (known after apply)
+      [31m-[0m[0m capacity_reservation_specification {
+          [31m-[0m[0m capacity_reservation_preference = "open" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m cpu_options (known after apply)
+      [31m-[0m[0m cpu_options {
+          [31m-[0m[0m core_count            = 1 [90m-> null[0m[0m
+          [31m-[0m[0m threads_per_core      = 1 [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m credit_specification {
+          [31m-[0m[0m cpu_credits = "standard" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m ebs_block_device (known after apply)
+
+      [33m~[0m[0m enclave_options (known after apply)
+      [31m-[0m[0m enclave_options {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m ephemeral_block_device (known after apply)
+
+      [33m~[0m[0m instance_market_options (known after apply)
+
+      [33m~[0m[0m maintenance_options (known after apply)
+      [31m-[0m[0m maintenance_options {
+          [31m-[0m[0m auto_recovery = "default" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m metadata_options (known after apply)
+      [31m-[0m[0m metadata_options {
+          [31m-[0m[0m http_endpoint               = "enabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_protocol_ipv6          = "disabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_put_response_hop_limit = 2 [90m-> null[0m[0m
+          [31m-[0m[0m http_tokens                 = "required" [90m-> null[0m[0m
+          [31m-[0m[0m instance_metadata_tags      = "disabled" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m network_interface (known after apply)
+
+      [33m~[0m[0m primary_network_interface (known after apply)
+      [31m-[0m[0m primary_network_interface {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m network_interface_id  = "eni-0ddb503c6786762f0" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m private_dns_name_options (known after apply)
+      [31m-[0m[0m private_dns_name_options {
+          [31m-[0m[0m enable_resource_name_dns_a_record    = false [90m-> null[0m[0m
+          [31m-[0m[0m enable_resource_name_dns_aaaa_record = false [90m-> null[0m[0m
+          [31m-[0m[0m hostname_type                        = "ip-name" [90m-> null[0m[0m
+        }
+
+      [33m~[0m[0m root_block_device (known after apply)
+      [31m-[0m[0m root_block_device {
+          [31m-[0m[0m delete_on_termination = true [90m-> null[0m[0m
+          [31m-[0m[0m device_name           = "/dev/xvda" [90m-> null[0m[0m
+          [31m-[0m[0m encrypted             = false [90m-> null[0m[0m
+          [31m-[0m[0m iops                  = 3000 [90m-> null[0m[0m
+          [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+          [31m-[0m[0m tags_all              = {} [90m-> null[0m[0m
+          [31m-[0m[0m throughput            = 125 [90m-> null[0m[0m
+          [31m-[0m[0m volume_id             = "vol-055d89e62aecf3fc7" [90m-> null[0m[0m
+          [31m-[0m[0m volume_size           = 8 [90m-> null[0m[0m
+          [31m-[0m[0m volume_type           = "gp3" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [33m~[0m[0m secondary_network_interface (known after apply)
+    }
+
+[1m  # aws_lb_target_group_attachment.mi-target-group-attachment[0][0m must be [1m[31mreplaced[0m
+[0m[31m-[0m/[32m+[0m[0m resource "aws_lb_target_group_attachment" "mi-target-group-attachment" {
+      [33m~[0m[0m id               = "arn:aws:elasticloadbalancing:us-east-1:611562420251:targetgroup/mi-target-group-terraform/3396f4fc4210b9fc,i-06d081e40d7d0b43d,80" -> (known after apply)
+      [33m~[0m[0m target_id        = "i-06d081e40d7d0b43d" -> (known after apply) [31m# forces replacement[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_lb_target_group_attachment.mi-target-group-attachment[1][0m must be [1m[31mreplaced[0m
+[0m[31m-[0m/[32m+[0m[0m resource "aws_lb_target_group_attachment" "mi-target-group-attachment" {
+      [33m~[0m[0m id               = "arn:aws:elasticloadbalancing:us-east-1:611562420251:targetgroup/mi-target-group-terraform/3396f4fc4210b9fc,i-0c9d13e875410c2d7,80" -> (known after apply)
+      [33m~[0m[0m target_id        = "i-0c9d13e875410c2d7" -> (known after apply) [31m# forces replacement[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+    }
+
+[1mPlan:[0m [0m4 to add, 0 to change, 4 to destroy.
+
+Changes to Outputs:
+  [33m~[0m[0m ids_intancias         = [
+      [33m~[0m[0m "i-06d081e40d7d0b43d" -> (known after apply),
+      [33m~[0m[0m "i-0c9d13e875410c2d7" -> (known after apply),
+    ]
+  [33m~[0m[0m ip_publica_instancias = [
+      [33m~[0m[0m "100.31.5.110" -> (known after apply),
+      [33m~[0m[0m "18.205.238.44" -> (known after apply),
+    ]
+  [33m~[0m[0m zonas_disponiblidad   = [
+      [33m~[0m[0m "us-east-1d" -> (known after apply),
+      [33m~[0m[0m "us-east-1d" -> (known after apply),
+    ]
+[90m
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ[0m
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
