@@ -67,8 +67,6 @@ resource "aws_vpc_security_group_egress_rule" "regla-salida-instancias-nfs" {
   to_port                      = 2049
   referenced_security_group_id = aws_security_group.mi-sg-efs-db.id
 }
-
-#Salida
 #Salida a internet all trafic
 resource "aws_vpc_security_group_egress_rule" "regla-salida-instancias-internet" {
   security_group_id = aws_security_group.mi-sg-instancias-db.id
@@ -122,8 +120,9 @@ resource "aws_efs_file_system" "efs" {
 }
 
 resource "aws_efs_mount_target" "efs_mt" {
+  count           = var.cantidad_instancia
   file_system_id  = aws_efs_file_system.efs.id
-  subnet_id       = var.subnet_id[0] #subnet donde se creará el mount target
+  subnet_id       = var.subnet_id[count.index] #subnet donde se creará el mount target
   security_groups = [aws_security_group.mi-sg-efs-db.id]
 }
 
