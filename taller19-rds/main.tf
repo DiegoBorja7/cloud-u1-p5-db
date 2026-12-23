@@ -1,17 +1,19 @@
 provider "aws" {
   region = "us-east-1"
 }
+
 # ==========================================
 # SECURITY GROUP
 # ==========================================
 resource "aws_security_group" "mi-sg-rds" {
   name        = "mi-security-group-rds"
   description = "Security Group PostgreSQL"
-  vpc_id      = "vpc-0e98e541547cc6d96"
+  vpc_id      = "vpc-06019109c159cffac"
   tags = {
     Name = "SG-RDS"
   }
 }
+
 # Permitir conexiones PostgreSQL desde la VPC
 resource "aws_vpc_security_group_ingress_rule" "postgresql" {
   security_group_id = aws_security_group.mi-sg-rds.id
@@ -20,15 +22,16 @@ resource "aws_vpc_security_group_ingress_rule" "postgresql" {
   to_port           = 5432
   ip_protocol       = "tcp"
 }
+
 # ==========================================
 # DB SUBNET GROUP
 # ==========================================
 resource "aws_db_subnet_group" "mi-subnet-group" {
   name = "mi-subnet-group-rds"
   subnet_ids = [
-    "subnet-0e98e541547cc6d96",
-    "subnet-0e98e541547cc6d97",
-    "subnet-0e98e541547cc6d98"
+    "subnet-097d4ea5ba1585158", # us-east-1a
+    "subnet-009bccdabd89f65fe", # us-east-1b
+    "subnet-0bcd6f77eeb733e9f"  # us-east-1c
   ]
   tags = {
     Name = "Mi-Subnet-Group-RDS"
@@ -47,9 +50,9 @@ resource "aws_rds_cluster" "mi-cluster" {
   storage_type      = "io1"
   iops              = 1000
   # Base de datos
-  database_name   = "midatabase"
+  database_name   = "databasetaller19"
   master_username = "postgres"
-  master_password = "MiClave123456"
+  master_password = "postgres"
   port            = 5432
   # Zonas de disponibilidad
   availability_zones = [
@@ -72,4 +75,27 @@ resource "aws_rds_cluster" "mi-cluster" {
   tags = {
     Name = "Mi-Cluster-PostgreSQL"
   }
+}
+
+resource "aws_db_cluster_snapshot" "mi-backup" {
+  db_cluster_identifier          = aws_rds_cluster.mi-cluster.id
+  db_cluster_snapshot_identifier = "mi-snapshot-22122026-terraform"
+}
+
+# ==========================================
+# OUTPUTS
+# ==========================================
+output "rds_cluster_endpoint" {
+  description = "Endpoint de escritura (Writer) del cluster PostgreSQL"
+  value       = aws_rds_cluster.mi-cluster.endpoint
+}
+
+output "rds_cluster_reader_endpoint" {
+  description = "Endpoint de solo lectura (Reader) del cluster PostgreSQL"
+  value       = aws_rds_cluster.mi-cluster.reader_endpoint
+}
+
+output "rds_cluster_port" {
+  description = "Puerto de conexion PostgreSQL"
+  value       = aws_rds_cluster.mi-cluster.port
 }
